@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ordinium Services: profissionais autônomos e MEIs em Joinville</title>
+<meta name="description" content="Encontre eletricistas, encanadores, montadores e outros profissionais autônomos em Joinville. Compare perfis, veja horários livres e combine direto com quem faz.">
+<meta name="theme-color" content="#00402b">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Ordinium Services">
+<meta property="og:title" content="Quem sabe fazer, merece ser visto."><meta property="og:description" content="Compare profissionais, veja horários livres e combine direto com quem faz o serviço.">
+<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="env">Demonstração com profissionais fictícios. O que você fizer fica só neste navegador. <a class="link" href="demonstracao.html" style="font-size:13px">Ver contratante e prestador lado a lado</a></div>
+<header class="top"><div class="wrap">
+  <a href="./" aria-label="Ordinium Services, início"><img src="assets/logo.webp" width="193" height="42" alt="ordinium.services"></a>
+  <nav id="menu" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#profissionais">Profissionais</a><a href="#como-funciona">Como funciona</a><a href="#para-profissionais">Para quem atende</a></nav>
+  <div class="top-actions"><a class="btn btn-ghost btn-sm" href="conta.html">Entrar</a><a class="btn btn-primary btn-sm only-wide" href="conta.html?novo=provider">Oferecer serviços</a>
+  <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"></button></div>
+</div></header>
+<main id="conteudo">
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Quem sabe fazer, merece <span>ser visto.</span></h1>
+    <p class="lead">Encontre profissionais autônomos e MEIs perto de você. Compare perfis, veja os horários livres e combine direto com quem vai fazer o serviço.</p>
+    <form class="search" id="hero-search" role="search" autocomplete="off">
+      <label class="sr" for="hero-q">Qual serviço você precisa?</label><span class="search-icon" data-icon="search"></span>
+      <input id="hero-q" type="text" placeholder="Que serviço você precisa?" role="combobox" aria-expanded="false" aria-controls="hero-list" aria-autocomplete="list">
+      <button class="btn btn-primary" type="submit">Buscar</button>
+      <ul id="hero-list" role="listbox" aria-label="Sugestões" hidden></ul>
+    </form>
+    <p class="hero-links"><button type="button" class="link" data-cat="Elétrica">Elétrica</button><button type="button" class="link" data-cat="Hidráulica">Hidráulica</button><button type="button" class="link" data-cat="Montagem de móveis">Montagem de móveis</button><button type="button" class="link" data-cat="Limpeza">Limpeza</button></p>
+  </div>
+  <figure class="hero-photo"><img src="assets/hero.webp" srcset="assets/hero-960.webp 960w, assets/hero.webp 1440w" sizes="(max-width:900px) 100vw, 52vw" width="1440" height="960" alt="Dois profissionais sorrindo em uma sala, com ferramentas na mão e na cintura" fetchpriority="high"></figure>
+</section>
+<section class="promises wrap" aria-label="Como trabalhamos">
+  <p><strong>Contratação direta.</strong> Preço e pagamento são combinados com quem executa.</p>
+  <p><strong>Sem comissão.</strong> A Ordinium não cobra percentual sobre o serviço.</p>
+  <p><strong>Avaliação por atendimento.</strong> Só avalia quem teve um atendimento concluído.</p>
+</section>
+<section class="wrap block" id="servicos">
+  <div class="head"><h2>Da tomada ao guarda-roupa.</h2><p>Pequenos e grandes reparos do dia a dia, em 18 categorias e 201 especialidades.</p></div>
+  <div class="cats" id="cats"></div>
+</section>
+<section class="tint" id="profissionais"><div class="wrap block">
+  <div class="head"><h2>Encontre a pessoa certa.</h2><p>Filtre por serviço e bairro. O perfil mostra especialidades, avaliações e agenda.</p></div>
+  <form class="filters" id="filters">
+    <label class="field f-q"><span>Buscar</span><input class="input" name="q" type="search" placeholder="Serviço, especialidade ou nome"></label>
+    <label class="field"><span>Categoria</span><select class="input" name="cat"><option value="">Todas</option></select></label>
+    <label class="field"><span>Especialidade</span><select class="input" name="spec"><option value="">Todas</option></select></label>
+    <label class="field"><span>Bairro de preferência</span><select class="input" name="bairro"><option value="">Qualquer</option></select></label>
+    <label class="field"><span>Ordem</span><select class="input" name="sort"><option value="relevance">Mais indicados</option><option value="rating">Melhor avaliados</option><option value="new">Novos na rede</option></select></label>
+  </form>
+  <div class="bar"><p id="count" role="status"></p><label class="check"><input type="checkbox" id="today" form="filters" name="today"><span>Com horário livre hoje</span></label><button type="button" class="link" id="clear" hidden>Limpar filtros</button><button type="button" class="link" id="ranking">Como ordenamos</button></div>
+  <div class="people" id="people"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  <p class="more"><button type="button" class="btn btn-line" id="more" hidden>Mostrar todos</button></p>
+</div></section>
+<section class="wrap block" id="como-funciona">
+  <div class="head"><h2>Você escolhe. Você combina. O profissional executa.</h2></div>
+  <ol class="steps">
+    <li><h3>Encontre</h3><p>Pesquise o serviço e compare especialidades, região e avaliações. Não precisa de cadastro para olhar.</p></li>
+    <li><h3>Reserve um horário</h3><p>Escolha um horário livre na agenda do profissional e conte o que precisa. Quando ele aceita, o contato é liberado.</p></li>
+    <li><h3>Confirme e avalie</h3><p>Com o serviço pronto, você confirma a conclusão e deixa uma avaliação que ajuda o próximo cliente.</p></li>
+  </ol>
+</section>
+<section class="pro" id="para-profissionais"><div class="wrap">
+  <div><h2>Seu trabalho é seu melhor cartão de visitas.</h2>
+    <p class="lead">Mostre o que você sabe fazer, organize a agenda e construa reputação a cada atendimento, mesmo que esteja começando hoje.</p>
+    <ul><li>Perfil próprio, com especialidades, foto e redes sociais</li><li>Agenda com expediente, intervalo e folgas do seu jeito</li><li>Pedidos com data, bairro e descrição antes de você aceitar</li><li>Preço e forma de pagamento definidos por você</li></ul>
+    <div class="cta"><a class="btn btn-lime" href="conta.html?novo=provider">Criar meu perfil</a><a class="link light" href="#duvidas">Tirar dúvidas</a></div></div>
+  <div class="sheet" aria-hidden="true"><div class="sheet-top"><strong>Minha semana</strong><span>Exemplo</span></div><ul id="sheet"></ul></div>
+</div></section>
+<section class="wrap block trust">
+  <div class="head"><h2>Mais informação, mais tranquilidade na escolha.</h2></div>
+  <dl><div><dt>Perfil analisado antes de aparecer</dt><dd>Todo cadastro passa por revisão da administração. A análise não é garantia de qualidade, conduta ou habilitação técnica.</dd></div>
+  <div><dt>Avaliação ligada ao serviço</dt><dd>Uma por atendimento, só depois que o cliente confirma a conclusão. Posição na busca não é vendida.</dd></div>
+  <div><dt>Contato só depois do aceite</dt><dd>Seu telefone não aparece no site. Ele é mostrado à outra parte quando o profissional aceita o pedido.</dd></div></dl>
+  <p class="notice">A Ordinium Services aproxima quem precisa de quem faz. Não executa serviços nem intermedeia contratos, orçamentos, garantias ou pagamentos. Cada parte responde pelo que combinar, sem prejuízo dos direitos previstos em lei.</p>
+</section>
+<section class="wrap block faq" id="duvidas"><h2>Antes de começar.</h2><div>
+  <details><summary>Preciso ser MEI para me cadastrar?</summary><p>Não. Autônomos e MEIs podem participar, desde que atendam às exigências da atividade que exercem.</p></details>
+  <details><summary>Quanto custa usar?</summary><p>Nesta fase de testes, nada. Não há cobrança para contratar nem para oferecer serviços, e a plataforma não recebe o pagamento do serviço.</p></details>
+  <details><summary>Como um profissional novo ganha visibilidade?</summary><p>Quem ainda não tem avaliações aparece nas buscas com uma nota neutra, sem ir para o fim da lista. Também dá para ordenar por “Novos na rede”.</p></details>
+  <details><summary>O horário que escolhi já está garantido?</summary><p>Ele fica reservado enquanto o profissional responde. O atendimento só está marcado depois do aceite. Se ninguém responder até a hora, o pedido expira e o horário é liberado.</p></details>
+  <details><summary>Posso cancelar?</summary><p>Sim, até o início do atendimento, informando o motivo. O profissional também pode cancelar, e você é avisado na plataforma.</p></details>
+  <details><summary>E as avaliações do Google?</summary><p>O profissional pode colocar o link dele no perfil. São avaliações separadas: nada é copiado de um lado para o outro.</p></details>
+</div></section>
+<section class="closing"><div class="wrap"><h2>O próximo talento da sua cidade pode estar a um serviço de distância.</h2><div class="cta"><a class="btn btn-lime" href="#profissionais">Encontrar profissional</a><a class="btn btn-outline-light" href="conta.html?novo=provider">Oferecer serviços</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><img src="assets/logo-claro.webp" width="193" height="42" alt="ordinium.services"><nav aria-label="Rodapé"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a><a href="https://www.instagram.com/ordinium.services" target="_blank" rel="noopener">Instagram</a><a href="conta.html">Minha conta</a></nav><p>Joinville, SC</p></div></footer>
+<noscript><p class="wrap block">Ative o JavaScript para pesquisar profissionais.</p></noscript>
+</body></html>

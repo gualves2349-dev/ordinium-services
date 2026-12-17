@@ -1,0 +1,1 @@
+import{b as e,f as o}from"./parte-CV3CNAVG.js";function m(t,{onRev:n,onStatus:r}){r(!0),o(i=>{i==="restarted"?window.name||location.replace("conta.html"):n(e(`signals/${t}`)?.rev||0)})}export{m as listen};
