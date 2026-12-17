@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#00402b">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Ordinium Services">
 <meta property="og:title" content="Quem sabe fazer, merece ser visto."><meta property="og:description" content="Compare profissionais, veja horários livres e combine direto com quem faz o serviço.">
-<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/icone-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Ordinium"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=3cddace6"><script type="module" src="app.js?v=3cddace6"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="env">Demonstração com profissionais fictícios. O que você fizer fica só neste navegador. <a class="link" href="demonstracao.html" style="font-size:13px">Ver contratante e prestador lado a lado</a></div>
 <header class="top"><div class="wrap">
   <a href="./" aria-label="Ordinium Services, início"><img src="assets/logo.webp" width="193" height="42" alt="ordinium.services"></a>
-  <nav id="menu" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#profissionais">Profissionais</a><a href="#como-funciona">Como funciona</a><a href="#para-profissionais">Para quem atende</a></nav>
-  <div class="top-actions"><a class="btn btn-ghost btn-sm" href="conta.html">Entrar</a><a class="btn btn-primary btn-sm only-wide" href="conta.html?novo=provider">Oferecer serviços</a>
+  <nav id="menu" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#profissionais">Profissionais</a><a href="#como-funciona">Como funciona</a><a href="#para-profissionais">Para quem atende</a><span class="menu-cta"><a class="btn btn-lime" href="conta.html?novo=provider">Oferecer serviços</a><a class="btn btn-outline-light" href="conta.html">Entrar na minha conta</a></span></nav>
+  <div class="top-actions"><button type="button" class="menu-btn search-btn" id="search-btn" aria-label="Buscar serviço" data-icon="search"></button><a class="btn btn-ghost btn-sm" href="conta.html">Entrar</a><a class="btn btn-primary btn-sm only-wide" href="conta.html?novo=provider">Oferecer serviços</a>
   <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"></button></div>
 </div></header>
 <main id="conteudo">
@@ -42,16 +42,17 @@
 </section>
 <section class="wrap block" id="servicos">
   <div class="head"><h2>Da tomada ao guarda-roupa.</h2><p>Pequenos e grandes reparos do dia a dia, em 18 categorias e 201 especialidades.</p></div>
-  <div class="cats" id="cats"></div>
+  <div class="cats" id="cats"></div><p class="more cats-more"><button type="button" class="btn btn-line" id="cats-more" aria-expanded="false">Ver as 18 categorias</button></p>
 </section>
 <section class="tint" id="profissionais"><div class="wrap block">
   <div class="head"><h2>Encontre a pessoa certa.</h2><p>Filtre por serviço e bairro. O perfil mostra especialidades, avaliações e agenda.</p></div>
   <form class="filters" id="filters">
-    <label class="field f-q"><span>Buscar</span><input class="input" name="q" type="search" placeholder="Serviço, especialidade ou nome"></label>
+    <label class="field f-q"><span>Buscar</span><input class="input" name="q" type="search" placeholder="Serviço ou nome"></label>
+    <button type="button" class="btn btn-line filter-btn" id="filters-btn" aria-expanded="false" aria-controls="extra"><span data-icon="filter" style="display:contents"></span><span>Filtros</span></button><div class="extra" id="extra"><div>
     <label class="field"><span>Categoria</span><select class="input" name="cat"><option value="">Todas</option></select></label>
     <label class="field"><span>Especialidade</span><select class="input" name="spec"><option value="">Todas</option></select></label>
     <label class="field"><span>Bairro de preferência</span><select class="input" name="bairro"><option value="">Qualquer</option></select></label>
-    <label class="field"><span>Ordem</span><select class="input" name="sort"><option value="relevance">Mais indicados</option><option value="rating">Melhor avaliados</option><option value="new">Novos na rede</option></select></label>
+    <label class="field"><span>Ordem</span><select class="input" name="sort"><option value="relevance">Mais indicados</option><option value="rating">Melhor avaliados</option><option value="new">Novos na rede</option></select></label></div></div>
   </form>
   <div class="bar"><p id="count" role="status"></p><label class="check"><input type="checkbox" id="today" form="filters" name="today"><span>Com horário livre hoje</span></label><button type="button" class="link" id="clear" hidden>Limpar filtros</button><button type="button" class="link" id="ranking">Como ordenamos</button></div>
   <div class="people" id="people"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
@@ -90,5 +91,6 @@
 <section class="closing"><div class="wrap"><h2>O próximo talento da sua cidade pode estar a um serviço de distância.</h2><div class="cta"><a class="btn btn-lime" href="#profissionais">Encontrar profissional</a><a class="btn btn-outline-light" href="conta.html?novo=provider">Oferecer serviços</a></div></div></section>
 </main>
 <footer class="foot"><div class="wrap"><img src="assets/logo-claro.webp" width="193" height="42" alt="ordinium.services"><nav aria-label="Rodapé"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a><a href="https://www.instagram.com/ordinium.services" target="_blank" rel="noopener">Instagram</a><a href="conta.html">Minha conta</a></nav><p>Joinville, SC</p></div></footer>
+<dialog class="finder-layer" id="finder-layer" aria-label="Buscar serviço"><form id="layer-form" autocomplete="off"><span class="search-icon" data-icon="search"></span><label class="sr" for="layer-q">Qual serviço você precisa?</label><input id="layer-q" type="text" enterkeyhint="search" placeholder="Que serviço você precisa?"><button type="button" class="close" id="layer-close" aria-label="Fechar busca" data-icon="close"></button></form><div id="layer-list"></div></dialog>
 <noscript><p class="wrap block">Ative o JavaScript para pesquisar profissionais.</p></noscript>
 </body></html>
