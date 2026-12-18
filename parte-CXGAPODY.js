@@ -1,1 +1,0 @@
-import{b as n,h as o}from"./parte-FC72KSMU.js";function d(t,{onRev:i,onStatus:r}){r(!0);let e=()=>{document.hidden||i(n(`signals/${t}`)?.rev||0)};document.addEventListener("visibilitychange",e),addEventListener("pageshow",e),addEventListener("focus",e),o(s=>{s==="restarted"?window.name||location.replace("conta.html"):i(n(`signals/${t}`)?.rev||0)})}export{d as listen};
